@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar Carmesim</title>
+<meta name="description" content="Baixe o Carmesim para Windows e Mac.">
+<link rel="icon" href="favicon.png">
+<style>
+  @font-face { font-family: Cinzel; src: url(cinzel.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: Alegreya; src: url(alegreya-sans.woff2) format("woff2"); font-display: swap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0b0908 url(fundo.jpg) 50% 0 / cover no-repeat fixed; color: #ddd5c5; font: 18px/1.55 Alegreya, system-ui, sans-serif; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgb(11 9 8 / .45), rgb(11 9 8 / .93) 70%); }
+  main { max-width: 860px; margin: auto; padding: clamp(40px, 9vh, 96px) 20px 48px; }
+  .logo { display: block; width: min(460px, 82vw); margin: 0 auto 20px; }
+  .lead { text-align: center; max-width: 36em; margin: 0 auto 36px; text-wrap: balance; }
+  ul.files { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .files :is(a, .soon) { display: grid; gap: 2px; min-height: 92px; align-content: center; padding: 16px 22px; background: #15100f; border: 1px solid #5a4d39; color: inherit; text-decoration: none; transition: border-color .2s, background .2s; }
+  .files a:is(:hover, :focus-visible) { border-color: #b7a27c; background: #1f1614; }
+  .files .soon { border-style: dashed; background: rgb(21 16 15 / .6); }
+  .files a:focus-visible { outline: 2px solid #b7a27c; outline-offset: 3px; }
+  .files b { font: 400 21px/1.3 Cinzel, serif; letter-spacing: .06em; color: #eae2d2; }
+  .files span { color: #aea493; font-size: 16px; }
+  .files .mine a { background: #4a1315; border-color: #a18b65; } .files .mine span { color: #ddd5c5; }
+  h2 { font: 400 22px/1.3 Cinzel, serif; letter-spacing: .06em; color: #eae2d2; margin: 48px 0 10px; }
+  dl { margin: 0; } dt { font-weight: 700; color: #eae2d2; margin-top: 14px; } dd { margin: 2px 0 0; color: #c6bcab; }
+  footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid #3a322a; color: #aea493; font-size: 15px; } footer p { margin: 0 0 8px; } footer a { color: #c9b48a; }
+  @media (max-width: 620px) { ul.files { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 style="margin:0"><img class="logo" src="logo.png" alt="Carmesim"></h1>
+  <p class="lead">Vampire: The Eternal Struggle contra bots, com tutorial e editor de decks. Membros com Progeny Key também jogam em mesas online.</p>
+  <ul class="files">
+    <!-- when the APK is in the release, link it: releases/latest/download/Carmesim-Android.apk -->
+    <li><div class="soon"><b>Android</b><span>Em breve</span></div></li>
+    <li data-os="windows"><a href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Windows.exe"><b>Windows</b><span>Windows 10 e 11, 64 bits (.exe)</span></a></li>
+    <li data-os="mac"><a href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Apple-Silicon.dmg"><b>Mac Apple Silicon</b><span>Macs com chip M1 ou mais novo (.dmg)</span></a></li>
+    <li><a href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Intel.dmg"><b>Mac Intel</b><span>Macs com processador Intel (.dmg)</span></a></li>
+  </ul>
+  <h2>Na primeira vez que abrir</h2>
+  <p>O jogo não tem assinatura paga da Microsoft nem da Apple, então o sistema pede uma confirmação.</p>
+  <dl>
+    <dt>Windows</dt><dd>No aviso do SmartScreen, escolha <b>Mais informações</b> e depois <b>Executar assim mesmo</b>.</dd>
+    <dt>Mac</dt><dd>Arraste o Carmesim para Aplicativos e tente abrir uma vez. Depois vá em <b>Ajustes do Sistema, Privacidade e Segurança</b> e clique em <b>Abrir Mesmo Assim</b>. Para saber qual é o seu Mac, abra o menu Apple e escolha <b>Sobre Este Mac</b>.</dd>
+  </dl>
+  <footer>
+    <p>Vampire: The Eternal Struggle © 2026 Paradox Interactive AB. Todos os direitos reservados. Publicado sob licença pela Black Chantry Productions.</p>
+    <p>Carmesim é um projeto de fã, não oficial, sem vínculo nem endosso das duas empresas. Fee Stake Curitiba e Malorgio Studio.</p>
+    <p><a href="https://github.com/Malorgio/Carmesim-downloads/releases">Todas as versões</a></p>
+  </footer>
+</main>
+<script>
+  { const u = navigator.userAgent, os = !/Android/.test(u) && /Windows/.test(u) ? 'windows' : /Macintosh/.test(u) ? 'mac' : ''; document.querySelector(`[data-os="${os}"]`)?.classList.add('mine'); }
+</script>
+</body>
+</html>
