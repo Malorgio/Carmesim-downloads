@@ -2,6 +2,7 @@ const $ = s => document.querySelector(s), U = navigator.userAgent, calmo = match
 // The main button already points to this computer's installer. A Mac does not tell its chip, so Apple Silicon comes first and Intel is one touch away.
 const os = /Android|iPhone|iPad/.test(U) || navigator.maxTouchPoints > 1 && /Macintosh/.test(U) ? '' : /Windows/.test(U) ? 'windows' : /Macintosh/.test(U) ? 'mac' : '', li = os && $(`[data-os="${os}"]`);
 if (li) { li.classList.add('meu-os'); li.querySelector('a').classList.add('cm-pri'); $('#cta').href = li.querySelector('a').href; $('#cta').textContent = os === 'mac' ? 'Baixar para Mac' : 'Baixar para Windows'; if (os === 'mac') $('#sob').innerHTML = 'Para chip M1 ou mais novo. <a class="cm-link" href="#baixar">Mac Intel e outros sistemas</a>'; }
+Idioma.aplica(); // the words written just above
 const abas = [...document.querySelectorAll('.topo > a:not(.marca)')], topo = () => { $('#topo').classList.toggle('desceu', scrollY > 120); let on = null; for (const a of abas) if ($(a.hash).getBoundingClientRect().top < innerHeight * .45) on = a; for (const a of abas) a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); };
 addEventListener('scroll', topo, { passive: true }); topo();
 // The flame of the game: frames on black, where black becomes transparency.
