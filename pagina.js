@@ -14,8 +14,8 @@ let som = null, dono = null; const marca = (e, v) => { e.setAttribute('aria-pres
 const v = $('#video'), b = $('#tocar'); b.onclick = () => { cala(); b.hidden = true; v.controls = true; v.play(); v.focus(); }; v.onplay = cala; v.onended = () => { v.controls = false; b.hidden = false; };
 for (const e of document.querySelectorAll('[data-som]')) { e.setAttribute('aria-pressed', 'false'); e.onclick = () => { if (dono === e) return cala(); cala(); v.pause(); som = new Audio(e.dataset.som); dono = e; marca(e, true); som.onended = cala; som.play().catch(cala); }; }
 
-// the light of the flame on the letters of the logo: the flame itself, turned over and blurred
-{ const de = $('.chama'), luz = $('.luz'), x = luz.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion: reduce)'); let ve = false, n = 0;
-  const pinta = () => { x.clearRect(0, 0, 150, 22); x.save(); x.scale(1, -1); x.drawImage(de, 0, -22, 150, 22); x.drawImage(de, 0, 0, 150, 22); x.restore(); x.drawImage(de, 0, 0, 150, 22); };
-  const passo = () => { if (!(n++ % 2)) pinta(); if (ve && !document.hidden && !calmo.matches) requestAnimationFrame(passo); };
-  new IntersectionObserver(([e]) => { const antes = ve; ve = e.isIntersecting; if (ve && !antes) passo(); }).observe(luz.parentElement.parentElement); document.addEventListener('visibilitychange', () => { if (ve && !document.hidden) passo(); }); addEventListener('load', () => setTimeout(pinta, 900)); }
+// The light of the flame on the letters of the logo: the flame itself, turned over and blurred. One loop, only while the logo is seen.
+{ const de = $('.chama'), luz = $('.luz'), x = luz.getContext('2d'); let ve = false, raf = 0, n = 0;
+  const pinta = () => { x.clearRect(0, 0, 150, 22); x.save(); x.scale(1, -1); x.drawImage(de, 0, -22, 150, 22); x.restore(); x.drawImage(de, 0, 0, 150, 22); };
+  const passo = () => { raf = 0; if (!(n++ % 2)) pinta(); anda(); }, anda = () => { if (ve && !raf && !calmo.matches) raf = requestAnimationFrame(passo); };
+  new IntersectionObserver(([e]) => { ve = e.isIntersecting; if (ve) anda(); else { cancelAnimationFrame(raf); raf = 0; } }).observe($('.logo')); calmo.addEventListener('change', anda); addEventListener('load', () => setTimeout(pinta, 900)); }

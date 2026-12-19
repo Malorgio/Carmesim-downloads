@@ -6,8 +6,11 @@
 <title>Carmesim: jogue Vampire: The Eternal Struggle no Windows e no Mac</title>
 <meta name="description" content="Todo predador é a presa de alguém. Um jogo de fã gratuito de Vampire: The Eternal Struggle para Windows e Mac.">
 <meta property="og:title" content="Carmesim"><meta property="og:description" content="Todo predador é a presa de alguém. Grátis para Windows e Mac."><meta property="og:image" content="https://malorgio.github.io/Carmesim-downloads/telas/trailer.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://malorgio.github.io/Carmesim-downloads/"><meta property="og:image:alt" content="Uma partida no Carmesim"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://malorgio.github.io/Carmesim-downloads/">
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="ds/fonts/Cinzel-400-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="ds/fonts/AlegreyaSans-400-latin.woff2" crossorigin><link rel="preload" as="image" href="fundo.jpg">
 <link rel="stylesheet" href="ds/css/fonts.css">
 <link rel="stylesheet" href="ds/css/tokens.css">
 <link rel="stylesheet" href="ds/css/base.css">
@@ -36,19 +39,19 @@
   <div class="moldura quadro"><video id="video" preload="none" playsinline poster="telas/trailer.jpg" src="trailer.mp4" aria-label="Trailer gravado no jogo, com som"></video>
     <button class="tocar" id="tocar"><span class="cm-btn"><img src="icones/play.svg" alt="" width="24" height="24">Assistir com som</span></button></div>
   <p class="cm-small nota">Imagem e som do próprio jogo. 38 segundos.</p>
-  <div class="orbes"><p><span class="cm-orb cm-num" style="--cm-v:88%;--cm-size:124px">4.212</span>cartas na biblioteca</p><p><span class="cm-orb cm-num" style="--cm-v:64%;--cm-size:124px">67</span>decks prontos para jogar</p><p><span class="cm-orb cm-num" style="--cm-v:40%;--cm-size:124px">4</span>bots à mesa, no máximo</p></div>
+  <div class="orbes"><p><span class="cm-orb cm-num" style="--cm-v:88%">4.212</span>cartas na biblioteca</p><p><span class="cm-orb cm-num" style="--cm-v:64%">67</span>decks prontos para jogar</p><p><span class="cm-orb cm-num" style="--cm-v:40%">4</span>bots à mesa, no máximo</p></div>
 </section>
 
 <section class="cena" id="mesa">
-  <div class="texto"><img class="icone" src="icones/bleed.svg" alt="" width="56" height="56" style="margin-left:-6px"><h2 class="titulo">Uma mesa, vários inimigos</h2><p>Vença por bleed, política ou combate, chame aliados ou levante uma muralha de defesa. Cada jogador que cai muda quem caça quem.</p><p>O jogo aplica as regras, mostra cada efeito e salva a partida a cada decisão.</p></div>
+  <div class="texto"><span class="medalha"><img src="icones/bleed.svg" alt="" width="56" height="56"></span><h2 class="titulo">Uma mesa, vários inimigos</h2><p>Vença por bleed, política ou combate, chame aliados ou levante uma muralha de defesa. Cada jogador que cai muda quem caça quem.</p><p>O jogo aplica as regras, mostra cada efeito e salva a partida a cada decisão.</p></div>
   <figure class="moldura"><img src="telas/mesa.jpg" width="1920" height="1080" alt="Mesa de jogo com quatro jogadores e uma ação de bleed em andamento" loading="lazy"></figure>
 </section>
 <section class="cena inv">
-  <div class="texto"><img class="icone" src="icones/cards.svg" alt="" width="56" height="56" style="margin-left:-13px"><h2 class="titulo">Monte o deck dos seus pesadelos</h2><p>Procure por clã, Disciplina ou texto da carta. O editor confere o mínimo da cripta e o tamanho da biblioteca enquanto você escolhe.</p><p>Sem compras e sem pacotes: todas as cartas estão liberadas desde o primeiro minuto.</p></div>
+  <div class="texto"><span class="medalha"><img src="icones/cards.svg" alt="" width="56" height="56"></span><h2 class="titulo">Monte o deck dos seus pesadelos</h2><p>Procure por clã, Disciplina ou texto da carta. O editor confere o mínimo da cripta e o tamanho da biblioteca enquanto você escolhe.</p><p>Sem compras e sem pacotes: todas as cartas estão liberadas desde o primeiro minuto.</p></div>
   <figure class="moldura"><img src="telas/biblioteca.jpg" width="1920" height="1080" alt="Biblioteca de cartas com filtros por tipo, clã e Disciplina" loading="lazy"></figure>
 </section>
 <section class="cena">
-  <div class="texto"><img class="icone" src="icones/lineage.svg" alt="" width="56" height="56" style="margin-left:-5px"><h2 class="titulo">Entre para uma linhagem</h2><p>Membros entram por convite, com uma Progeny Key, e jogam em mesas online. São 109 lugares em 13 gerações.</p><p>Deixe sua chave parada por 30 dias e a geração acima pode diablerizá-la.</p></div>
+  <div class="texto"><span class="medalha"><img src="icones/lineage.svg" alt="" width="56" height="56"></span><h2 class="titulo">Entre para uma linhagem</h2><p>Membros entram por convite, com uma Progeny Key, e jogam em mesas online. São 109 lugares em 13 gerações.</p><p>Deixe sua chave parada por 30 dias e a geração acima pode diablerizá-la.</p></div>
   <figure><div class="moldura"><img src="telas/linhagens.jpg" width="1920" height="1080" alt="Livro das Linhagens com um fundador e seus descendentes" loading="lazy"></div><figcaption class="cm-small">Nomes de exemplo.</figcaption></figure>
 </section>
 
@@ -56,10 +59,10 @@
   <h2 class="titulo" id="t-sons">Ouça a noite</h2>
   <p class="intro">A trilha e os efeitos foram compostos para o jogo. O Ancião comenta a partida, e não costuma ser gentil.</p>
   <div class="sons">
-    <button class="cm-quiet cm-glow som" data-som="som/tema.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>Tema do Carmesim</b><small>Trilha do menu</small></button>
-    <button class="cm-quiet cm-glow som" data-som="som/anciao-abre.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>A voz do Ancião</b><small>“Before your first prayer…”</small></button>
-    <button class="cm-quiet cm-glow som" data-som="som/diablerie.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>Diablerie</b><small>Uma alma a menos</small></button>
-    <button class="cm-quiet cm-glow som" data-som="som/magnum.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>.44 Magnum</b><small>Combate à distância</small></button>
+    <button class="cm-quiet cm-glow som" data-som="som/tema.m4a"><span class="medalha"><img src="icones/play.svg" alt="" width="40" height="40"></span><b>Tema do Carmesim</b><small>Trilha do menu</small></button>
+    <button class="cm-quiet cm-glow som" data-som="som/anciao-abre.m4a"><span class="medalha"><img src="icones/play.svg" alt="" width="40" height="40"></span><b>A voz do Ancião</b><small>“Before your first prayer…”</small></button>
+    <button class="cm-quiet cm-glow som" data-som="som/diablerie.m4a"><span class="medalha"><img src="icones/play.svg" alt="" width="40" height="40"></span><b>Diablerie</b><small>Uma alma a menos</small></button>
+    <button class="cm-quiet cm-glow som" data-som="som/magnum.m4a"><span class="medalha"><img src="icones/play.svg" alt="" width="40" height="40"></span><b>.44 Magnum</b><small>Combate à distância</small></button>
   </div>
 </section>
 
@@ -84,11 +87,11 @@
 </main>
 
 <footer class="rodape">
-  <p class="meu">Carmesim é um jogo desenvolvido por Felipe Malorgio, Malorgio Studio. Apresentado por Fee Stake Curitiba. Código, nome e logo Carmesim, interface, design system, direção de arte, trilha e efeitos originais © 2026 Felipe Malorgio. Todos os direitos reservados. Essa reserva não abrange o material de terceiros abaixo.</p>
-  <img class="dpk" src="dark-pack.png" width="130" height="130" alt="Dark Pack" loading="lazy">
+  <div><p class="meu">Carmesim é um jogo desenvolvido por Felipe Malorgio, Malorgio Studio. Apresentado por Fee Stake Curitiba. Código, nome e logo Carmesim, interface, design system, direção de arte, trilha e efeitos originais © 2026 Felipe Malorgio. Todos os direitos reservados. Essa reserva não abrange o material de terceiros citado nesta página.</p><p class="elos"><a class="cm-link" href="https://github.com/Malorgio/Carmesim-downloads/releases">Todas as versões</a> <a class="cm-link" href="https://github.com/Malorgio/Carmesim-downloads/issues">Relatar um problema</a></p></div>
+  <div class="terceiros">
+  <img class="dpk" src="dark-pack.png" width="112" height="112" alt="Dark Pack" loading="lazy">
   <p lang="en">Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p>
-  <p>Este não é um material oficial do World of Darkness. Vampire: The Eternal Struggle é publicado pela Black Chantry Productions sob licença da Paradox Interactive. As ilustrações são dos artistas creditados em cada carta. Jogo de fã gratuito, sem vínculo, patrocínio nem endosso dessas empresas. A voz do Ancião foi gerada por IA.</p>
-  <p><a class="cm-link" href="https://github.com/Malorgio/Carmesim-downloads/releases">Todas as versões</a> <a class="cm-link" href="https://github.com/Malorgio/Carmesim-downloads/issues">Relatar um problema</a></p>
+  <p>Este não é um material oficial do World of Darkness. Vampire: The Eternal Struggle é publicado pela Black Chantry Productions sob licença da Paradox Interactive. As ilustrações são dos artistas creditados em cada carta. Jogo de fã gratuito, sem vínculo, patrocínio nem endosso dessas empresas. A voz do Ancião foi gerada por IA.</p></div>
 </footer>
 <script src="flame.js"></script><script src="orbe.js" defer></script>
 <script src="pagina.js"></script>
