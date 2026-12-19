@@ -1,0 +1,15 @@
+/* Ground and type. Everything lives inside .cm-root, so the host page keeps its own styles elsewhere. */
+.cm-root { position: relative; isolation: isolate; color: var(--cm-text); background: var(--cm-void); font: 400 var(--cm-t2)/1.6 var(--cm-f-ui); color-scheme: dark; accent-color: var(--cm-crimson); }
+.cm-root *, .cm-root *::before, .cm-root *::after { box-sizing: border-box; }
+.cm-root ::selection { background: var(--cm-wine); color: var(--cm-title); }
+.cm-root :focus-visible { outline: 2px solid var(--cm-flame); outline-offset: 3px; }
+.cm-h1, .cm-h2, .cm-h3 { margin: 0; font-family: var(--cm-f-disp); font-weight: 400; text-transform: uppercase; text-wrap: balance; }
+.cm-h1 { font-size: var(--cm-t4); line-height: 1.35; letter-spacing: .18em; color: var(--cm-title); text-shadow: var(--cm-carve); }
+.cm-h2 { font-size: var(--cm-t3); line-height: 1.35; letter-spacing: .14em; color: var(--cm-title); text-shadow: var(--cm-carve); }
+.cm-h3 { font-size: var(--cm-t1); line-height: 1.4; letter-spacing: .2em; color: var(--cm-gold); }
+.cm-p { margin: 0; max-width: var(--cm-measure); text-wrap: pretty; }
+.cm-small { font-size: var(--cm-t1); line-height: 1.5; color: var(--cm-meta); }
+.cm-num { font-variant-numeric: tabular-nums lining-nums; }
+.cm-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cm-sp-3); }
+.cm-stack { display: grid; gap: var(--cm-sp-5); }
+.cm-rule { height: 1px; margin: 0; border: 0; background: linear-gradient(90deg, transparent, var(--cm-line-hi) 20% 80%, transparent); }

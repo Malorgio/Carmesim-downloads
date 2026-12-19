@@ -1,0 +1,38 @@
+/* .cm-btn secondary · .cm-btn.cm-pri main action, one per screen · .cm-steel answer · .cm-bone chosen · .cm-icon square · .cm-link words */
+.cm-btn {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--cm-sp-2); min-height: var(--cm-tap); margin: 0; padding: 0 var(--cm-sp-5);
+  border: 0 solid transparent; border-image: var(--cm-fr-plate) 15 fill / 13px; border-radius: 0; background: none; cursor: pointer; text-decoration: none; text-align: center;
+  font: 400 var(--cm-t1)/1.4 var(--cm-f-disp); letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; color: var(--cm-text); text-shadow: var(--cm-carve);
+  transition: transform var(--cm-d-hover) var(--cm-ease), color var(--cm-d-hover) var(--cm-ease);
+}
+/* heat is a second frame that fades in, so only opacity and transform ever move */
+.cm-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; border: 0 solid transparent; border-image: var(--cm-fr-plate-hot) 15 fill / 13px; transition: opacity var(--cm-d-hover) var(--cm-ease); }
+.cm-btn:is(:hover, :focus-visible) { color: var(--cm-title); }
+.cm-btn:is(:hover, :focus-visible)::before { opacity: 1; }
+.cm-btn:active { transform: scale(.97) translateY(1px); transition-duration: var(--cm-d-fast); }
+
+.cm-btn.cm-pri { min-width: 184px; min-height: 56px; padding: 0 56px; letter-spacing: .2em; text-indent: .2em; color: var(--cm-title); border-image: var(--cm-fr-cta) 0 60 fill / 0 52px; }
+.cm-btn.cm-pri::before { border-image: var(--cm-fr-cta-hot) 0 60 fill / 0 52px; filter: drop-shadow(0 0 5px rgb(185 115 106 / .55)) drop-shadow(0 0 12px rgb(151 48 41 / .6)); }
+.cm-btn.cm-pri::after { content: ""; position: absolute; z-index: -1; left: 14%; right: 14%; bottom: 5px; height: 72%; pointer-events: none; opacity: 0; background: radial-gradient(50% 100% at 50% 100%, rgb(168 113 63 / .5), rgb(168 113 63 / .14) 55%, transparent 100%); transform-origin: 50% 100%; transition: opacity var(--cm-d-hover) var(--cm-ease); }
+.cm-btn.cm-pri:is(:hover, :focus-visible) { color: var(--cm-bone); }
+.cm-btn.cm-pri:is(:hover, :focus-visible)::after { opacity: 1; animation: cm-ember 1.8s ease-in-out infinite alternate; }
+.cm-btn.cm-pri:active::after { opacity: 1; background: radial-gradient(60% 100% at 50% 100%, rgb(201 163 106 / .8), rgb(168 113 63 / .2) 60%, transparent); }
+@keyframes cm-ember { from { transform: scale(.94, .78); } to { transform: scale(1.04, 1.08); } }
+
+.cm-btn.cm-steel { border-image-source: var(--cm-fr-steel); color: var(--cm-steel-hi); }
+.cm-btn.cm-steel::before { border-image-source: var(--cm-fr-steel-hot); }
+.cm-btn.cm-bone, .cm-btn.cm-bone:hover { border-image-source: var(--cm-fr-bone); color: var(--cm-raised); text-shadow: none; }
+.cm-btn.cm-bone::before { display: none; }
+.cm-btn.cm-danger { color: var(--cm-blush); }
+.cm-btn.cm-icon { width: var(--cm-tap); min-width: var(--cm-tap); padding: 0; text-indent: 0; letter-spacing: 0; font-size: var(--cm-t3); }
+.cm-btn.cm-wide { width: 100%; }
+.cm-btn:disabled, .cm-btn[aria-disabled=true] { color: var(--cm-off); cursor: not-allowed; transform: none; border-image: var(--cm-fr-plate-dim) 15 fill / 13px; }
+.cm-btn:disabled::before, .cm-btn:disabled::after, .cm-btn[aria-disabled=true]::before, .cm-btn[aria-disabled=true]::after { display: none; }
+
+.cm-link {
+  display: inline-flex; align-items: center; min-height: var(--cm-tap); padding: 0 var(--cm-sp-2); border: 0; cursor: pointer; font: 500 var(--cm-t1)/1.2 var(--cm-f-ui); letter-spacing: .02em; color: var(--cm-meta); text-decoration: none;
+  background: linear-gradient(var(--cm-flame), var(--cm-flame)) 50% calc(50% + 12px) / 0 1px no-repeat; transition: color var(--cm-d-hover) var(--cm-ease), background-size var(--cm-d-hover) var(--cm-ease);
+}
+.cm-link:is(:hover, :focus-visible) { color: var(--cm-title); background-size: calc(100% - 16px) 1px; }
+.cm-key { display: inline-grid; place-items: center; min-width: 20px; height: 18px; padding: 0 5px; border: 1px solid var(--cm-iron); border-radius: 2px; font: 600 11px/1 var(--cm-f-ui); color: var(--cm-text); background: rgb(11 9 8 / .6); }
+@media (max-width: 820px) { .cm-btn.cm-pri { padding: 0 48px; } }

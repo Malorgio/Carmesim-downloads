@@ -1,0 +1,44 @@
+/* .cm-panel iron frame · .cm-glass smoked, over an image · .cm-quiet no iron · .cm-well sunken · .cm-window dialog · .cm-toast · .cm-menu · .cm-tip · .cm-empty
+   Never a frame inside a frame: inside a .cm-panel use .cm-quiet, .cm-well or .cm-rule. */
+.cm-panel, .cm-glass { padding: var(--cm-sp-6); border: 1px solid transparent; border-image: var(--cm-fr-panel) 40 fill / 40px; box-shadow: var(--cm-sh-panel); }
+.cm-glass { border-image-source: var(--cm-fr-glass); }
+.cm-quiet { padding: var(--cm-sp-5); border: 1px solid var(--cm-q-line); border-radius: var(--cm-r-panel); background: var(--cm-q-fill); }
+.cm-well { padding: var(--cm-sp-4); border: 1px solid var(--cm-iron); border-top-color: #2a231b; background: rgb(11 9 8 / .82); box-shadow: var(--cm-sh-inset); }
+
+.cm-window { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); margin: auto; padding: 40px 48px; overflow: auto; color: var(--cm-text); background: none; border: 8px solid transparent; border-image: var(--cm-fr-window) 40 fill / 40px; box-shadow: var(--cm-sh-panel); font: 400 var(--cm-t2)/1.6 var(--cm-f-ui); }
+.cm-window[open] { display: grid; gap: var(--cm-sp-5); animation: cm-up var(--cm-d-open) var(--cm-ease); }
+.cm-window::backdrop { background: rgb(6 5 4 / .78); animation: cm-fade var(--cm-d-open) var(--cm-ease); }
+.cm-window > .cm-h2 { text-align: center; text-indent: .14em; }
+.cm-window > .cm-p { margin-inline: auto; }
+.cm-window > .cm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--cm-sp-3); }
+
+.cm-list { margin: 0; padding: 0; list-style: none; }
+.cm-list > * { display: flex; align-items: center; justify-content: space-between; gap: var(--cm-sp-4); min-height: 52px; padding: var(--cm-sp-1) var(--cm-sp-3); border-top: 1px solid var(--cm-line); }
+.cm-list > :first-child { border-top: 0; }
+
+.cm-toast { position: fixed; z-index: 30; left: 50%; bottom: 26px; translate: -50% 0; display: flex; align-items: center; gap: var(--cm-sp-4); width: max-content; max-width: calc(100vw - 24px); padding: 12px 24px; border: 0 solid transparent; border-image: var(--cm-fr-plate-hot) 15 fill / 14px; color: var(--cm-title); font: 400 var(--cm-t2)/1.4 var(--cm-f-ui); animation: cm-up 300ms var(--cm-ease); }
+.cm-toast.cm-out { opacity: 0; transition: opacity 280ms var(--cm-ease); }
+
+/* <details class="cm-menu"><summary class="cm-btn cm-icon">…</summary><div>buttons</div></details> */
+.cm-menu { position: relative; display: inline-block; }
+.cm-menu > summary { list-style: none; }
+.cm-menu > summary::-webkit-details-marker { display: none; }
+.cm-menu > div { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); min-width: 200px; padding: var(--cm-sp-2); border-radius: var(--cm-r-panel); background: var(--cm-raised); box-shadow: 0 0 0 1px var(--cm-q-line), 0 24px 48px -12px #000; animation: cm-drop var(--cm-d-hover) var(--cm-ease); }
+.cm-menu.cm-end > div { left: auto; right: 0; }
+.cm-menu > div > :is(button, a) { display: flex; align-items: center; gap: var(--cm-sp-3); width: 100%; min-height: var(--cm-tap); padding: 0 var(--cm-sp-4); border: 0; border-radius: 10px; background: none; cursor: pointer; font: 500 var(--cm-t2)/1 var(--cm-f-ui); color: var(--cm-text); text-align: left; text-decoration: none; transition: background var(--cm-d-hover) var(--cm-ease), color var(--cm-d-hover) var(--cm-ease); }
+.cm-menu > div > :is(button, a):is(:hover, :focus-visible) { background: rgb(234 226 210 / .07); color: var(--cm-title); }
+.cm-menu > div > .cm-danger { color: var(--cm-blush); }
+
+/* <button class="cm-tip" data-tip="words"> */
+.cm-tip { position: relative; }
+.cm-tip[data-tip]:is(:hover, :focus-visible)::after { content: attr(data-tip); display: block; position: absolute; z-index: 25; inset: auto auto calc(100% + 10px) 50%; translate: -50% 0; width: max-content; height: auto; max-width: 240px; padding: 8px 12px; border: 1px solid var(--cm-iron); background: var(--cm-panel); box-shadow: 0 12px 24px -8px #000; color: var(--cm-text); font: 400 var(--cm-t1)/1.4 var(--cm-f-ui); letter-spacing: 0; text-indent: 0; text-transform: none; text-shadow: none; opacity: 1; pointer-events: none; animation: cm-fade var(--cm-d-hover) var(--cm-ease); }
+
+.cm-empty { display: grid; justify-items: center; gap: var(--cm-sp-4); padding: var(--cm-sp-7) var(--cm-sp-5); text-align: center; }
+.cm-skel { display: grid; gap: var(--cm-sp-3); }
+.cm-skel > i { height: 72px; border-radius: var(--cm-r-panel); background: linear-gradient(#312823, var(--cm-raised)); animation: cm-wait 1.4s ease-in-out infinite alternate; }
+.cm-skel > i:nth-child(2) { animation-delay: .15s; } .cm-skel > i:nth-child(3) { animation-delay: .3s; }
+@keyframes cm-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cm-fade { from { opacity: 0; } }
+@keyframes cm-drop { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes cm-wait { from { opacity: .35; } to { opacity: .8; } }
+@media (max-width: 820px) { .cm-panel, .cm-glass { padding: var(--cm-sp-5) 20px; border-image-width: 28px; } .cm-window { padding: 28px 20px; border-image-width: 28px; } }

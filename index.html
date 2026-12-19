@@ -3,57 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baixar Carmesim</title>
-<meta name="description" content="Baixe o Carmesim para Windows e Mac.">
+<title>Carmesim: jogue Vampire: The Eternal Struggle no Windows e no Mac</title>
+<meta name="description" content="Cace sua presa. Nunca dê as costas ao seu predador. Um jogo de fã gratuito de Vampire: The Eternal Struggle para Windows e Mac.">
+<meta property="og:title" content="Carmesim"><meta property="og:description" content="Cace sua presa. Nunca dê as costas ao seu predador. Grátis para Windows e Mac."><meta property="og:image" content="https://malorgio.github.io/Carmesim-downloads/telas/trailer.jpg">
+<meta name="theme-color" content="#0b0908">
 <link rel="icon" href="favicon.png">
-<style>
-  @font-face { font-family: Cinzel; src: url(cinzel.woff2) format("woff2"); font-display: swap; }
-  @font-face { font-family: Alegreya; src: url(alegreya-sans.woff2) format("woff2"); font-display: swap; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: #0b0908 url(fundo.jpg) 50% 0 / cover no-repeat fixed; color: #ddd5c5; font: 18px/1.55 Alegreya, system-ui, sans-serif; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgb(11 9 8 / .45), rgb(11 9 8 / .93) 70%); }
-  main { max-width: 860px; margin: auto; padding: clamp(40px, 9vh, 96px) 20px 48px; }
-  .logo { display: block; width: min(460px, 82vw); margin: 0 auto 20px; }
-  .lead { text-align: center; max-width: 36em; margin: 0 auto 36px; text-wrap: balance; }
-  ul.files { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .files :is(a, .soon) { display: grid; gap: 2px; min-height: 92px; align-content: center; padding: 16px 22px; background: #15100f; border: 1px solid #5a4d39; color: inherit; text-decoration: none; transition: border-color .2s, background .2s; }
-  .files a:is(:hover, :focus-visible) { border-color: #b7a27c; background: #1f1614; }
-  .files .soon { border-style: dashed; background: rgb(21 16 15 / .6); }
-  .files a:focus-visible { outline: 2px solid #b7a27c; outline-offset: 3px; }
-  .files b { font: 400 21px/1.3 Cinzel, serif; letter-spacing: .06em; color: #eae2d2; }
-  .files span { color: #aea493; font-size: 16px; }
-  .files .mine a { background: #4a1315; border-color: #a18b65; } .files .mine span { color: #ddd5c5; }
-  h2 { font: 400 22px/1.3 Cinzel, serif; letter-spacing: .06em; color: #eae2d2; margin: 48px 0 10px; }
-  dl { margin: 0; } dt { font-weight: 700; color: #eae2d2; margin-top: 14px; } dd { margin: 2px 0 0; color: #c6bcab; }
-  footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid #3a322a; color: #aea493; font-size: 15px; } footer p { margin: 0 0 8px; } footer a { color: #c9b48a; }
-  @media (max-width: 620px) { ul.files { grid-template-columns: 1fr; } }
-</style>
+<link rel="stylesheet" href="ds/css/fonts.css">
+<link rel="stylesheet" href="ds/css/tokens.css">
+<link rel="stylesheet" href="ds/css/base.css">
+<link rel="stylesheet" href="ds/css/buttons.css">
+<link rel="stylesheet" href="ds/css/boxes.css">
+<link rel="stylesheet" href="ds/css/lights.css">
+<link rel="stylesheet" href="pagina.css">
 </head>
-<body>
+<body class="cm-root cm-night">
+<a class="pular cm-btn" href="#baixar">Ir para os downloads</a>
+<header class="cm-nav topo" id="topo"><a class="marca" href="#inicio" aria-label="Carmesim, início"><img src="logo.svg" alt=""></a><a href="#trailer">Trailer</a><a href="#mesa">O jogo</a><a href="#sons">Sons</a><a href="#baixar">Baixar</a></header>
 <main>
-  <h1 style="margin:0"><img class="logo" src="logo.png" alt="Carmesim"></h1>
-  <p class="lead">Vampire: The Eternal Struggle contra bots, com tutorial e editor de decks. Membros com Progeny Key também jogam em mesas online.</p>
-  <ul class="files">
+<section class="heroi" id="inicio">
+  <div class="ceu" aria-hidden="true"></div>
+  <div>
+    <h1 class="logo cm-aura"><img src="logo.svg" alt="Carmesim"><canvas class="chama" width="600" height="88" aria-hidden="true"></canvas></h1>
+    <p class="chamada">Cace sua presa.<br>Nunca dê as costas ao seu predador.</p>
+    <p class="linha">Vampire: The Eternal Struggle, grátis para Windows e Mac</p>
+    <a class="cm-btn cm-pri grande" id="cta" href="#baixar">Baixar grátis</a>
+    <p class="sob" id="sob"><a class="cm-link" href="#baixar">Ver todos os sistemas</a></p>
+  </div>
+</section>
+
+<section class="faixa" id="trailer" aria-labelledby="t-filme">
+  <h2 class="titulo" id="t-filme">Veja uma partida de verdade</h2>
+  <div class="moldura quadro"><video id="video" preload="none" playsinline poster="telas/trailer.jpg" src="trailer.mp4" aria-label="Trailer gravado no jogo, com som"></video>
+    <button class="tocar" id="tocar"><span class="cm-orb" style="--cm-size:112px;--cm-v:72%"><img src="icones/play.svg" alt="" width="44" height="44"></span><span class="cm-btn">Assistir com som</span></button></div>
+  <p class="cm-small nota">Imagem e som do próprio jogo. 38 segundos.</p>
+  <div class="orbes"><p><span class="cm-orb cm-num" style="--cm-v:88%;--cm-size:124px">4.212</span>cartas na biblioteca</p><p><span class="cm-orb cm-num" style="--cm-v:64%;--cm-size:124px">67</span>decks prontos para jogar</p><p><span class="cm-orb cm-num" style="--cm-v:40%;--cm-size:124px">4</span>bots à mesa, no máximo</p></div>
+</section>
+
+<section class="cena" id="mesa">
+  <div class="texto"><img class="icone" src="icones/bleed.svg" alt="" width="56" height="56"><h2 class="titulo">Uma mesa, vários inimigos</h2><p>Você sangra quem está à sua esquerda enquanto alguém faz o mesmo com você. Escolha entre bleed, política, combate, aliados ou defesa, e descubra quem sobra ao amanhecer.</p><p>O jogo aplica as regras, mostra cada efeito e salva a partida a cada decisão.</p></div>
+  <figure class="moldura"><img src="telas/mesa.jpg" width="1920" height="1080" alt="Mesa de jogo com quatro jogadores e uma ação de bleed em andamento" loading="lazy"></figure>
+</section>
+<section class="cena inv">
+  <div class="texto"><img class="icone" src="icones/cards.svg" alt="" width="56" height="56"><h2 class="titulo">Monte o deck dos seus pesadelos</h2><p>Procure por clã, Disciplina ou texto da carta. O editor confere o mínimo da cripta e o tamanho da biblioteca enquanto você escolhe.</p><p>Sem compras e sem pacotes: todas as cartas estão liberadas desde o primeiro minuto.</p></div>
+  <figure class="moldura"><img src="telas/biblioteca.jpg" width="1920" height="1080" alt="Biblioteca de cartas com filtros por tipo, clã e Disciplina" loading="lazy"></figure>
+</section>
+<section class="cena">
+  <div class="texto"><img class="icone" src="icones/lineage.svg" alt="" width="56" height="56"><h2 class="titulo">Entre para uma linhagem</h2><p>Membros entram por convite, com uma Progeny Key, e jogam em mesas online. São 109 lugares em 13 gerações.</p><p>Deixe sua chave parada por 30 dias e a geração acima pode diablerizá-la.</p></div>
+  <figure><div class="moldura"><img src="telas/linhagens.jpg" width="1920" height="1080" alt="Livro das Linhagens com um fundador e seus descendentes" loading="lazy"></div><figcaption class="cm-small">Nomes de exemplo.</figcaption></figure>
+</section>
+
+<section class="faixa" id="sons" aria-labelledby="t-sons">
+  <h2 class="titulo" id="t-sons">Ouça a noite</h2>
+  <p class="intro">A trilha e os efeitos foram compostos para o jogo. O Ancião comenta a partida, e não costuma ser gentil.</p>
+  <div class="sons">
+    <button class="cm-quiet cm-glow som" data-som="som/tema.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>Tema do Carmesim</b><small>Trilha do menu</small></button>
+    <button class="cm-quiet cm-glow som" data-som="som/anciao-abre.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>A voz do Ancião</b><small>“Before your first prayer…”</small></button>
+    <button class="cm-quiet cm-glow som" data-som="som/diablerie.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>Diablerie</b><small>Uma alma a menos</small></button>
+    <button class="cm-quiet cm-glow som" data-som="som/magnum.m4a"><span class="cm-btn cm-icon"><img src="icones/play.svg" alt="" width="24" height="24"></span><b>.44 Magnum</b><small>Combate à distância</small></button>
+  </div>
+</section>
+
+<section class="faixa baixar" id="baixar" aria-labelledby="t-baixar">
+  <div class="ceu" aria-hidden="true"></div>
+  <h2 class="titulo" id="t-baixar">A noite começa agora</h2>
+  <p class="intro">Entre como convidado e jogue em minutos. O tutorial ensina uma regra por cena. Os textos do jogo são em inglês.</p>
+  <ul class="sistemas">
+    <li class="cm-panel" data-os="windows"><h3>Windows</h3><p>Windows 10 e 11, 64 bits</p><a class="cm-btn" href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Windows.exe" aria-label="Baixar para Windows">Baixar</a></li>
+    <li class="cm-panel" data-os="mac"><h3>Mac Apple Silicon</h3><p>Chip M1 ou mais novo</p><a class="cm-btn" href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Apple-Silicon.dmg" aria-label="Baixar para Mac Apple Silicon">Baixar</a></li>
+    <li class="cm-panel"><h3>Mac Intel</h3><p>Processador Intel</p><a class="cm-btn" href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Intel.dmg" aria-label="Baixar para Mac Intel">Baixar</a></li>
     <!-- when the APK is in the release, link it: releases/latest/download/Carmesim-Android.apk -->
-    <li><div class="soon"><b>Android</b><span>Em breve</span></div></li>
-    <li data-os="windows"><a href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Windows.exe"><b>Windows</b><span>Windows 10 e 11, 64 bits (.exe)</span></a></li>
-    <li data-os="mac"><a href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Apple-Silicon.dmg"><b>Mac Apple Silicon</b><span>Macs com chip M1 ou mais novo (.dmg)</span></a></li>
-    <li><a href="https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Intel.dmg"><b>Mac Intel</b><span>Macs com processador Intel (.dmg)</span></a></li>
+    <li class="cm-panel"><h3>Android</h3><p>Celular e tablet</p><span class="cm-btn" aria-disabled="true">Em breve</span></li>
   </ul>
-  <h2>Na primeira vez que abrir</h2>
-  <p>O jogo não tem assinatura paga da Microsoft nem da Apple, então o sistema pede uma confirmação.</p>
-  <dl>
-    <dt>Windows</dt><dd>No aviso do SmartScreen, escolha <b>Mais informações</b> e depois <b>Executar assim mesmo</b>.</dd>
-    <dt>Mac</dt><dd>Arraste o Carmesim para Aplicativos e tente abrir uma vez. Depois vá em <b>Ajustes do Sistema, Privacidade e Segurança</b> e clique em <b>Abrir Mesmo Assim</b>. Para saber qual é o seu Mac, abra o menu Apple e escolha <b>Sobre Este Mac</b>.</dd>
-  </dl>
-  <footer>
-    <p>Vampire: The Eternal Struggle © 2026 Paradox Interactive AB. Todos os direitos reservados. Publicado sob licença pela Black Chantry Productions.</p>
-    <p>Carmesim é um projeto de fã, não oficial, sem vínculo nem endosso das duas empresas. Fee Stake Curitiba e Malorgio Studio.</p>
-    <p><a href="https://github.com/Malorgio/Carmesim-downloads/releases">Todas as versões</a></p>
-  </footer>
+  <div class="cm-quiet abrir">
+    <h3>Na primeira vez que abrir</h3>
+    <p>O jogo não tem assinatura paga da Microsoft nem da Apple, então o sistema pede uma confirmação.</p>
+    <details><summary>No Windows</summary><p>No aviso do SmartScreen, escolha <b>Mais informações</b> e depois <b>Executar assim mesmo</b>.</p></details>
+    <details><summary>No Mac</summary><p>Arraste o Carmesim para Aplicativos e tente abrir uma vez. Depois vá em <b>Ajustes do Sistema, Privacidade e Segurança</b> e clique em <b>Abrir Mesmo Assim</b>. Para saber qual é o seu Mac, abra o menu Apple e escolha <b>Sobre Este Mac</b>.</p></details>
+  </div>
+</section>
 </main>
-<script>
-  { const u = navigator.userAgent, os = !/Android/.test(u) && /Windows/.test(u) ? 'windows' : /Macintosh/.test(u) ? 'mac' : ''; document.querySelector(`[data-os="${os}"]`)?.classList.add('mine'); }
-</script>
+
+<footer class="rodape">
+  <p class="meu">Carmesim é um jogo desenvolvido por Felipe Malorgio, Malorgio Studio. Apresentado por Fee Stake Curitiba. Código, nome e logo Carmesim, interface, design system, direção de arte, trilha e efeitos originais © 2026 Felipe Malorgio. Todos os direitos reservados. Essa reserva não abrange o material de terceiros abaixo.</p>
+  <img class="dpk" src="dark-pack.png" width="130" height="130" alt="Dark Pack" loading="lazy">
+  <p lang="en">Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p>
+  <p>Este não é um material oficial do World of Darkness. Vampire: The Eternal Struggle é publicado pela Black Chantry Productions sob licença da Paradox Interactive. As ilustrações são dos artistas creditados em cada carta. Jogo de fã gratuito, sem vínculo, patrocínio nem endosso dessas empresas. A voz do Ancião foi gerada por IA.</p>
+  <p><a class="cm-link" href="https://github.com/Malorgio/Carmesim-downloads/releases">Todas as versões</a> <a class="cm-link" href="https://github.com/Malorgio/Carmesim-downloads/issues">Relatar um problema</a></p>
+</footer>
+<script src="flame.js"></script><script src="pagina.js"></script>
 </body>
 </html>
