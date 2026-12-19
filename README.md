@@ -9,7 +9,7 @@ Instaladores do Carmesim, um cliente não oficial de *Vampire: The Eternal Strug
 | Windows 10 e 11, 64 bits | [Carmesim-Windows.exe](https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Windows.exe) |
 | Mac com Apple Silicon (M1 ou mais novo) | [Carmesim-Mac-Apple-Silicon.dmg](https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Apple-Silicon.dmg) |
 | Mac com Intel | [Carmesim-Mac-Intel.dmg](https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Mac-Intel.dmg) |
-| Android | Em breve |
+| Android 8 ou mais novo | [Carmesim-Android.apk](https://github.com/Malorgio/Carmesim-downloads/releases/latest/download/Carmesim-Android.apk) |
 
 Achou um problema? [Abra uma issue](https://github.com/Malorgio/Carmesim-downloads/issues) com a versão, o sistema e o que aconteceu. Nunca cole ali uma Progeny Key ou senha.
 
