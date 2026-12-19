@@ -13,3 +13,9 @@ addEventListener('scroll', topo, { passive: true }); topo();
 let som = null, dono = null; const marca = (e, v) => { e.setAttribute('aria-pressed', v); e.querySelector('img').src = `icones/${v ? 'pause' : 'play'}.svg`; }, cala = () => { som?.pause(); if (dono) marca(dono, false); som = dono = null; };
 const v = $('#video'), b = $('#tocar'); b.onclick = () => { cala(); b.hidden = true; v.controls = true; v.play(); v.focus(); }; v.onplay = cala; v.onended = () => { v.controls = false; b.hidden = false; };
 for (const e of document.querySelectorAll('[data-som]')) { e.setAttribute('aria-pressed', 'false'); e.onclick = () => { if (dono === e) return cala(); cala(); v.pause(); som = new Audio(e.dataset.som); dono = e; marca(e, true); som.onended = cala; som.play().catch(cala); }; }
+
+// the light of the flame on the letters of the logo: the flame itself, turned over and blurred
+{ const de = $('.chama'), luz = $('.luz'), x = luz.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion: reduce)'); let ve = false, n = 0;
+  const pinta = () => { x.clearRect(0, 0, 150, 22); x.save(); x.scale(1, -1); x.drawImage(de, 0, -22, 150, 22); x.drawImage(de, 0, 0, 150, 22); x.restore(); x.drawImage(de, 0, 0, 150, 22); };
+  const passo = () => { if (!(n++ % 2)) pinta(); if (ve && !document.hidden && !calmo.matches) requestAnimationFrame(passo); };
+  new IntersectionObserver(([e]) => { const antes = ve; ve = e.isIntersecting; if (ve && !antes) passo(); }).observe(luz.parentElement.parentElement); document.addEventListener('visibilitychange', () => { if (ve && !document.hidden) passo(); }); addEventListener('load', () => setTimeout(pinta, 900)); }
