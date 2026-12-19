@@ -1,48 +1,59 @@
-/* The orb of vitae of the table, drawn large: blood with a surface seen slightly from above, that rises when it comes into view
-   and sways with the scroll and the pointer. The glass (ring, window light) is in pagina.css. Still for whoever asks for less motion. */
+/* The orb of vitae: a thick ball of glass, traced pixel by pixel. Light bends as it goes in, blood swallows it by the depth it has to
+   cross, what ran down the wall stays there as a film, and the glass mirrors the cathedral of this very page. The ring is the same
+   struck bronze of the medals (medalhas/aro.png). One hidden WebGL canvas draws them all. Without WebGL the orb of ds/ stays. */
 (() => {
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), T = Math.PI * 2, vivos = new Set(); let raf = 0, antes = 0;
-  const orbes = [...document.querySelectorAll('.cm-orb')].map((el, k) => {
-    const c = document.createElement('canvas'); c.ariaHidden = 'true'; el.prepend(c); el.classList.add('vivo');
-    return { el, c, x: c.getContext('2d'), alvo: parseFloat(el.style.getPropertyValue('--cm-v')) / 100, n: 0, vn: 0, a: 0, va: 0, onda: 0, t: k * 2.3, bolhas: [0, 1, 2, 3, 4].map(i => ({ f: (i * .37 + k * .2) % 1, x: ((i * .618 + k * .31) % 1) * 1.1 - .55, r: .012 + (i % 3) * .009, v: .085 + (i % 4) * .028 })) };
-  });
-  const tam = o => { const w = Math.round(o.el.clientWidth * Math.min(3, devicePixelRatio || 1)); if (w && o.c.width !== w) o.c.width = o.c.height = w; return w; };
-  function desenha(o) {
-    const w = tam(o); if (!w) return; const x = o.x, R = w / 2, y0 = R - (o.n * 2 - 1) * R * .93, meia = Math.sqrt(Math.max(0, R * R - (y0 - R) ** 2)), A = R * (.016 + o.onda * .085), fundo = meia * .15;
-    // height of the surface at px: two waves that cross, and the tilt of the whole body
-    const h = (px, fase) => { const u = (px - R) / R; return y0 + u * Math.tan(o.a) * R + Math.sin(u * 3.1 + o.t * 1.5 + fase) * A + Math.sin(u * 5.7 - o.t * 2.1 + fase * 1.7) * A * .5; };
-    const borda = (lado, fase) => { for (let i = 0; i <= 40; i++) { const px = w * i / 40, u = (px - R) / (meia || 1); x.lineTo(px, h(px, fase) + lado * fundo * Math.sqrt(Math.max(0, 1 - u * u))); } };
-    x.clearRect(0, 0, w, w); x.save(); x.beginPath(); x.arc(R, R, R, 0, T); x.clip();
-    // what still runs down the inside of the glass
-    let g = x.createLinearGradient(0, 0, 0, y0); g.addColorStop(0, 'rgb(67 16 15 / 0)'); g.addColorStop(1, 'rgb(94 22 24 / .3)'); x.fillStyle = g;
-    for (const [p, l, f] of [[.2, .07, 0], [.36, .035, 2], [.7, .05, 4], [.84, .08, 1]]) { const alto = y0 - R * (.34 + .12 * Math.sin(o.t * .35 + f)); x.beginPath(); x.ellipse(p * w, (alto + y0) / 2, l * R, Math.max(1, (y0 - alto) / 2 + R * .06), 0, 0, T); x.fill(); }
-    // body: light enters at the surface and gathers at the foot
-    x.beginPath(); x.moveTo(0, w); borda(1, 0); x.lineTo(w, w); x.closePath(); x.save(); x.clip();
-    g = x.createLinearGradient(0, y0, 0, w); g.addColorStop(0, 'rgb(140 40 36 / .95)'); g.addColorStop(.3, 'rgb(112 26 28 / .95)'); g.addColorStop(.72, 'rgb(67 16 15 / .97)'); g.addColorStop(1, 'rgb(94 22 24 / .97)'); x.fillStyle = g; x.fillRect(0, 0, w, w);
-    for (const [cx, cy, r, v, s, cor] of [[.34, .72, .5, .31, 0, '151 48 41'], [.66, .6, .42, -.24, 2, '151 48 41'], [.5, .84, .52, .19, 4, '42 10 12']]) { const X = w * cx + Math.cos(o.t * v + s) * R * .3, Y = w * cy + Math.sin(o.t * v * 1.3 + s) * R * .16, q = x.createRadialGradient(X, Y, 0, X, Y, r * R); q.addColorStop(0, `rgb(${cor} / .5)`); q.addColorStop(1, `rgb(${cor} / 0)`); x.fillStyle = q; x.fillRect(0, 0, w, w); }
-    g = x.createRadialGradient(R * 1.12, w * .97, 0, R * 1.12, w * .97, R * .85); g.addColorStop(0, 'rgb(208 154 144 / .42)'); g.addColorStop(.35, 'rgb(151 48 41 / .34)'); g.addColorStop(1, 'rgb(151 48 41 / 0)'); x.fillStyle = g; x.fillRect(0, 0, w, w);
-    for (const b of o.bolhas) { const Y = w * .97 - (w * .97 - y0) * b.f, X = R + b.x * R * .8 + Math.sin(o.t * 2 + b.x * 9) * R * .025, r = b.r * w * (.6 + b.f * .6), al = Math.min(1, b.f * 5, (1 - b.f) * 6); x.globalAlpha = Math.max(0, al) * .75; x.beginPath(); x.arc(X, Y, r, 0, T); x.fillStyle = 'rgb(151 48 41 / .45)'; x.fill(); x.lineWidth = Math.max(1, w * .004); x.strokeStyle = 'rgb(226 191 182 / .5)'; x.stroke(); x.beginPath(); x.arc(X - r * .35, Y - r * .35, r * .25, 0, T); x.fillStyle = '#eae2d2'; x.fill(); }
-    x.globalAlpha = 1; x.restore();
-    // surface: the far rim and the near rim, and the light lying between them
-    x.beginPath(); borda(-1, .5); for (let i = 40; i >= 0; i--) { const px = w * i / 40, u = (px - R) / (meia || 1); x.lineTo(px, h(px, 0) + fundo * Math.sqrt(Math.max(0, 1 - u * u))); } x.closePath();
-    g = x.createLinearGradient(R - meia, 0, R + meia, 0); g.addColorStop(0, 'rgb(94 22 24 / .95)'); g.addColorStop(.3, 'rgb(185 115 106 / .95)'); g.addColorStop(.55, 'rgb(151 48 41 / .95)'); g.addColorStop(1, 'rgb(67 16 15 / .95)'); x.fillStyle = g; x.fill();
-    x.lineWidth = Math.max(1, w * .006); x.strokeStyle = 'rgb(226 191 182 / .5)'; x.beginPath(); borda(1, 0); x.stroke(); x.strokeStyle = 'rgb(226 191 182 / .2)'; x.beginPath(); borda(-1, .5); x.stroke();
-    x.restore();
+  const els = [...document.querySelectorAll('.cm-orb')], gc = document.createElement('canvas'), gl = els.length && gc.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!gl) return;
+  const VS = `#version 300 es
+in vec2 q; out vec2 p; void main() { p = q; gl_Position = vec4(q, 0., 1.); }`, FS = `#version 300 es
+precision highp float; in vec2 p; out vec4 O; uniform float n, a, w, t, sd, px; uniform sampler2D env;
+float h1(vec2 v) { v = fract(v * vec2(123.34, 456.21)); v += dot(v, v + 45.32); return fract(v.x * v.y); }
+float vn(vec2 v) { vec2 i = floor(v), f = fract(v); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + 1.), f.x), f.y); }
+float fb(vec2 v) { return .5 * vn(v) + .25 * vn(v * 2.1 + 7.) + .125 * vn(v * 4.3 + 3.) + .0625 * vn(v * 8.7 + 1.); }
+float H(vec2 c) { return (2. * n - 1.) * .9 + tan(a) * c.x + w * (.55 * sin(c.x * 2.9 + t * 1.35 + sd) * cos(c.y * 2.1 + t * .8) + .30 * sin(c.x * 4.7 - t * 1.9 + c.y * 2.8 + sd) + .16 * sin(c.y * 7.3 + t * 2.7)); }
+vec3 sala(vec3 r, float lod) { vec3 c = textureLod(env, clamp(vec2(r.x * .5 + .5, .5 - r.y * .5), .02, .98), lod).rgb; return pow(c, vec3(2.2)) * 3.; }
+/* a tall leaded window, out of the picture at the upper left */
+float janela(vec3 r, vec3 W, vec2 tm) { float d = dot(r, W); if (d < .2) return 0.; vec3 X = normalize(cross(vec3(0, 1, 0), W)), Y = cross(W, X); vec2 u = vec2(dot(r, X), dot(r, Y)) / d / tm; float arco = 1. - .42 * u.x * u.x - .25 * abs(u.x);
+  float v = smoothstep(1., .78, abs(u.x)) * smoothstep(-1., -.6, u.y) * smoothstep(arco, arco - .24, u.y); v *= smoothstep(.0, .16, abs(u.x)) * smoothstep(.0, .13, abs(u.y + .28)) * smoothstep(.0, .13, abs(u.y - .30)); return v; }
+void main() {
+  float r = length(p), cob = smoothstep(1., 1. - 2.5 * px, r); if (cob <= 0.) { O = vec4(0); return; }
+  vec3 N = vec3(p, sqrt(max(0., 1. - r * r))), Vv = vec3(0, 0, 1), T = refract(-Vv, N, 1. / 1.16); float b = .24, cb = cos(b), sb = sin(b); mat3 M = mat3(1, 0, 0, 0, cb, -sb, 0, sb, cb);
+  vec3 P = M * (N * .93), D = M * T, LL = normalize(vec3(-.46, .60, .65)); float L = max(0., -2. * dot(P, D)), alt = P.y - H(P.xz); vec3 c;
+  float gr = fb(p * 3.2 + sd * 5. + vec2(a * .6, t * .035)), fio = fb(vec2(atan(P.x, P.z) * 7. + sd * 3., P.y * 1.1));
+  if (alt < 0.) { float f = -alt, ld = max(0., dot(N, LL)), fino = exp(-L * 2.4);
+    c = vec3(.016, .0008, .0011) * (.5 + gr) + vec3(.105, .0042, .0042) * ld * ld * ld * (.35 + 1.1 * gr) + vec3(.17, .009, .007) * exp(-f * 8.) * (.25 + .75 * ld) + vec3(.16, .009, .006) * fino * .6
+      + vec3(.80, .060, .028) * pow(max(0., dot(N, normalize(vec3(.42, -.74, .52)))), 11.) * .26 * (.5 + gr);
+  } else { vec3 q = P; float ds = L / 40., bate = 0.; for (int i = 0; i < 40; i++) { q += D * ds; if (q.y < H(q.xz)) { bate = 1.; break; } } 
+    if (bate > .5) { for (int i = 0; i < 5; i++) { ds *= .5; q += D * (q.y < H(q.xz) ? -ds : ds); } float e = .03, h0 = H(q.xz); vec3 nS = normalize(vec3(-(H(q.xz + vec2(e, 0)) - h0) / e, 1., -(H(q.xz + vec2(0, e)) - h0) / e)), R = reflect(D, nS); float F = .05 + .95 * pow(1. - max(0., dot(-D, nS)), 5.), par = .93 - length(q);
+      c = vec3(.050, .0022, .0026) * (.5 + .8 * gr) + sala(R, 4.5) * (F * 1.5 + .05) + vec3(1., .80, .66) * janela(R, normalize(vec3(-.35, .86, -.36)), vec2(.30, .5)) * .16 + vec3(.20, .014, .010) * exp(-par * 22.) ;
+    } else { vec3 f = P + D * L; float qf = fb(vec2(atan(f.x, -f.z) * 6. + sd * 4., f.y * 1.2)); c = sala(D, 5.) * .30 + vec3(.010, .006, .0055); float m = smoothstep(.10 + .55 * qf, 0., f.y - H(f.xz)); c = mix(c, vec3(.026, .0014, .0016), m * .75); }
+    float m = smoothstep(.06 + .50 * fio * fio * 1.6, 0., alt); c = mix(c, vec3(.038, .0019, .0021) * (.6 + .8 * max(0., dot(N, LL))), m * (.35 + .5 * fio)); }
+  c += vec3(.15, .014, .010) * smoothstep(.026, 0., abs(alt - .004)) * (.25 + .5 * max(0., dot(N, LL))); c *= 1. - .45 * smoothstep(.035, 0., abs(alt + .03)); // blood climbs the wall a little
+  /* the glass itself */
+  float F = .04 + .96 * pow(1. - N.z, 4.2), suj = .62 + .75 * fb(p * 5.5 + sd); vec2 torto = vec2(fb(p * 3.1 + sd * 2.), fb(p * 3.1 - sd * 3. + 9.)) - .47; vec3 R = reflect(-Vv, normalize(N + vec3(torto * .13, 0.))), W1 = normalize(vec3(-.74, .60, .30));
+  c *= mix(1., .20, smoothstep(.80, .985, r)); c += sala(R, 3.5) * F * .9 + vec3(.9, .76, .60) * F * .045;
+  c += vec3(1., .86, .70) * janela(R, W1, vec2(.30, .62)) * .30 * suj * suj * smoothstep(-.1, .75, p.y - p.x * .4) + vec3(1., .80, .62) * pow(max(0., dot(R, W1)), 14.) * .050 * suj;
+  c += vec3(1., .62, .46) * janela(reflect(-Vv, N * vec3(-1, -1, 1)), W1, vec2(.26, .5)) * .006 * suj; // its ghost, from the far wall
+  c += vec3(.75, .60, .46) * smoothstep(.022, 0., abs(r - .945)) * (.03 + .22 * pow(max(0., dot(normalize(p + 1e-4), normalize(vec2(-.6, .75)))), 3.) + .10 * pow(max(0., dot(normalize(p + 1e-4), normalize(vec2(.55, -.8)))), 6.));
+  c = pow(max(c, 0.), vec3(1.22)) * 1.75; c = c / (1. + c * .35); O = vec4(pow(max(c, 0.), vec3(1. / 2.2)), 1.) * cob; }`;
+  const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; }, pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const loc = gl.getAttribLocation(pr, 'q'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; for (const k of ['n', 'a', 'w', 't', 'sd', 'px']) U[k] = gl.getUniformLocation(pr, k);
+  const im = new Image(); im.onload = () => {
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); vida(); }; im.src = 'fundo.jpg';
+
+  function vida() {
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)'), vivos = new Set(); let raf = 0, antes = 0;
+    const orbes = els.map((el, k) => { const c = document.createElement('canvas'); c.ariaHidden = 'true'; el.prepend(c); el.classList.add('vivo'); return { el, c, x: c.getContext('2d'), alvo: parseFloat(el.style.getPropertyValue('--cm-v')) / 100, n: 0, vn: 0, a: 0, va: 0, onda: 0, t: k * 2.3, sd: k * 1.7 + .6 }; });
+    const desenha = o => { const w = Math.round(o.el.clientWidth * Math.min(3, devicePixelRatio || 1)); if (!w) return; if (o.c.width !== w) o.c.width = o.c.height = w; const g = w * 2; if (gc.width !== g) gc.width = gc.height = g; // drawn at twice the size, so no edge is jagged
+      gl.viewport(0, 0, g, g); gl.uniform1f(U.n, o.n); gl.uniform1f(U.a, o.a); gl.uniform1f(U.w, .010 + o.onda * .13); gl.uniform1f(U.t, o.t); gl.uniform1f(U.sd, o.sd); gl.uniform1f(U.px, 1 / g); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); o.x.clearRect(0, 0, w, w); o.x.drawImage(gc, 0, 0, w, w); };
+    const passo = agora => { const d = Math.min(.033, (agora - antes) / 1000 || .016); antes = agora;
+      for (const o of vivos) { o.t += d * .8; o.vn += ((o.alvo - o.n) * 9 - o.vn * 6) * d; o.n += o.vn * d; // heavy: it rises slowly and settles without a bounce
+        o.va += (-o.a * 30 - o.va * 2.6) * d; o.a = Math.max(-.30, Math.min(.30, o.a + o.va * d)); o.onda += (Math.min(1, Math.abs(o.va) * .45 + Math.abs(o.vn) * .8) - o.onda) * Math.min(1, d * 2.4); desenha(o); }
+      raf = vivos.size && !calmo.matches && !document.hidden ? requestAnimationFrame(passo) : 0; };
+    const anda = () => { if (!raf && vivos.size && !calmo.matches && !document.hidden) { antes = performance.now(); raf = requestAnimationFrame(passo); } }, parado = () => { for (const o of orbes) { o.n = o.alvo; o.a = .03; desenha(o); } };
+    const olho = new IntersectionObserver(es => { for (const e of es) { const o = orbes.find(q => q.el === e.target); if (e.isIntersecting) { if (!vivos.has(o)) o.va += .8; vivos.add(o); } else vivos.delete(o); } anda(); }, { threshold: .15 });
+    for (const o of orbes) { olho.observe(o.el); (o.el.closest('p') || o.el).addEventListener('pointermove', e => { if (e.pointerType === 'mouse') o.va += Math.max(-.14, Math.min(.14, e.movementX * .012)); }); }
+    let sy = scrollY; addEventListener('scroll', () => { const d = scrollY - sy; sy = scrollY; orbes.forEach((o, i) => { if (vivos.has(o)) o.va += Math.max(-.12, Math.min(.12, d * .002)) * (i % 2 ? -1 : 1); }); }, { passive: true });
+    addEventListener('resize', () => { if (calmo.matches) parado(); }); document.addEventListener('visibilitychange', anda); calmo.addEventListener('change', () => calmo.matches ? parado() : anda()); if (calmo.matches) parado();
   }
-  function passo(agora) {
-    const d = Math.min(.033, (agora - antes) / 1000 || .016); antes = agora;
-    for (const o of vivos) {
-      o.t += d; o.vn += ((o.alvo - o.n) * 16 - o.vn * 7) * d; o.n += o.vn * d; // rises, no bounce
-      o.va += (-o.a * 42 - o.va * 2.3) * d; o.a = Math.max(-.34, Math.min(.34, o.a + o.va * d)); o.onda += (Math.min(1, Math.abs(o.va) * .5 + Math.abs(o.vn) * .9) - o.onda) * Math.min(1, d * 3);
-      for (const b of o.bolhas) if ((b.f += b.v * d * (1 + o.onda * 2)) > 1) b.f = 0;
-      desenha(o);
-    }
-    raf = vivos.size && !calmo.matches && !document.hidden ? requestAnimationFrame(passo) : 0;
-  }
-  const anda = () => { if (!raf && vivos.size && !calmo.matches && !document.hidden) { antes = performance.now(); raf = requestAnimationFrame(passo); } };
-  const parado = () => { for (const o of orbes) { o.n = o.alvo; o.a = .03; desenha(o); } };
-  const olho = new IntersectionObserver(es => { for (const e of es) { const o = orbes.find(q => q.el === e.target); if (e.isIntersecting) { if (!vivos.has(o)) o.va += .9; vivos.add(o); } else vivos.delete(o); } anda(); }, { threshold: .15 });
-  for (const o of orbes) { olho.observe(o.el); (o.el.closest('p, button') || o.el).addEventListener('pointermove', e => { if (e.pointerType === 'mouse') o.va += Math.max(-.16, Math.min(.16, e.movementX * .014)); }); }
-  let sy = scrollY; addEventListener('scroll', () => { const d = scrollY - sy; sy = scrollY; orbes.forEach((o, i) => { if (vivos.has(o)) o.va += Math.max(-.14, Math.min(.14, d * .0022)) * (i % 2 ? -1 : 1); }); }, { passive: true });
-  addEventListener('resize', () => { if (calmo.matches) parado(); }); document.addEventListener('visibilitychange', anda); calmo.addEventListener('change', () => calmo.matches ? parado() : anda()); if (calmo.matches) parado();
 })();

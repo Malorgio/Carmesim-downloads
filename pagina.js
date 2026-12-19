@@ -10,8 +10,8 @@ addEventListener('scroll', topo, { passive: true }); topo();
   const step = t => { if (!on) return; const n = calmo.matches ? 20 : Math.floor(t / 1000 * 24) % 96; if (n !== a) draw(a = n); if (!calmo.matches) requestAnimationFrame(step); };
   im.onload = () => { new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && (!on || a < 0)) { on = true; requestAnimationFrame(step); } else if (!v) on = false; }).observe($('.chama')); }; im.src = window.FLAME; }
 // One sound at a time, and only after a touch.
-let som = null, dono = null; const marca = (e, v) => { e.setAttribute('aria-pressed', v); e.querySelector('img').src = `icones/${v ? 'pause' : 'play'}.svg`; }, cala = () => { som?.pause(); if (dono) marca(dono, false); som = dono = null; };
-const v = $('#video'), b = $('#tocar'); b.onclick = () => { cala(); b.hidden = true; v.controls = true; v.play(); v.focus(); }; v.onplay = cala; v.onended = () => { v.controls = false; b.hidden = false; };
+let som = null, dono = null; const marca = (e, v) => { e.setAttribute('aria-pressed', v); e.querySelector('img').src = `medalhas/${v ? 'pausa' : 'tocar'}.png`; }, cala = () => { som?.pause(); if (dono) marca(dono, false); som = dono = null; };
+new Image().src = 'medalhas/pausa.png'; const v = $('#video'), b = $('#tocar'); b.onclick = () => { cala(); b.hidden = true; v.controls = true; v.play(); v.focus(); }; v.onplay = cala; v.onended = () => { v.controls = false; b.hidden = false; };
 for (const e of document.querySelectorAll('[data-som]')) { e.setAttribute('aria-pressed', 'false'); e.onclick = () => { if (dono === e) return cala(); cala(); v.pause(); som = new Audio(e.dataset.som); dono = e; marca(e, true); som.onended = cala; som.play().catch(cala); }; }
 
 // The light of the flame on the letters of the logo: the flame itself, turned over and blurred. One loop, only while the logo is seen.

@@ -7,10 +7,10 @@ h1, h2, h3, p, figure, ul { margin: 0; padding: 0; font-weight: 400; } img, vide
 .pular { position: fixed; left: 12px; top: -90px; z-index: 40; } .pular:focus { top: 12px; }
 
 /* bar */
-.topo { position: fixed; inset: 0 0 auto; z-index: 30; justify-content: flex-end; padding: 0 var(--lado); border-color: transparent; background: none; transition: background var(--cm-d-hover), border-color var(--cm-d-hover); } .topo.desceu { background: linear-gradient(rgb(11 9 8 / .98), rgb(11 9 8 / .94)); border-color: var(--cm-iron); }
+.topo { position: fixed; inset: 0 0 auto; z-index: 30; justify-content: flex-end; padding: 0 var(--lado); border: 0; background: none; transition: background var(--cm-d-hover); } .topo.desceu { background: linear-gradient(rgb(11 9 8 / .98), rgb(11 9 8 / .94));}
 .topo > a { position: relative; text-shadow: var(--cm-carve); color: var(--cm-text); } .topo > a:last-child { margin-right: calc(var(--cm-sp-4) * -1); }
 .topo .marca { margin-right: auto; padding: 0; opacity: 0; visibility: hidden; transition: opacity var(--cm-d-hover); } .topo.desceu .marca { opacity: 1; visibility: visible; } .marca img { width: 138px; filter: grayscale(1) contrast(.62) brightness(1.02); }
-.topo > [aria-current]::after { width: 104px; height: 16px; bottom: -4px; filter: none; background: url(chama.png) center / 100% 100% no-repeat; } /* the open page burns, as in the game */
+.topo > a:not(.marca)::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0; width: calc(100% + 24px); height: 46px; translate: -50% 0; pointer-events: none; opacity: 0; filter: none; background: radial-gradient(50% 78% at 50% 100%, rgb(178 66 56 / .62), rgb(151 48 41 / .40) 30%, rgb(122 29 31 / .16) 64%, transparent); transition: opacity 460ms var(--cm-ease); } .topo > a:not(.marca):is(:hover, :focus-visible)::after { opacity: .45; } .topo > a[aria-current]:not(.marca)::after { opacity: 1; } /* you are here: the glow the ruby gave, with no line and no flame */
 
 /* opening */
 .ceu { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: url(fundo.jpg) 50% 30% / cover; } .ceu::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(11 9 8 / .2), transparent 40%, var(--cm-void)); }
@@ -36,7 +36,7 @@ h1, h2, h3, p, figure, ul { margin: 0; padding: 0; font-weight: 400; } img, vide
 .quadro { position: relative; margin-top: 48px; } .quadro video { aspect-ratio: 16 / 9; background: var(--cm-ink); }
 .tocar { position: absolute; inset: 8px; width: auto; display: grid; place-content: end center; padding: 0 0 clamp(16px, 4vw, 48px); border: 0; cursor: pointer; background: linear-gradient(rgb(6 5 4 / .12) 45%, rgb(6 5 4 / .72)); } .tocar[hidden] { display: none; } .tocar:is(:hover, :focus-visible) .cm-btn { color: var(--cm-title); } .tocar:is(:hover, :focus-visible) .cm-btn::before { opacity: 1; } /* the game shows clearly; only the button lies on it */
 .nota, figcaption { margin-top: 12px; }
-.orbes { display: flex; justify-content: center; gap: clamp(12px, 8vw, 128px); margin-top: 64px; } .orbes p { display: grid; justify-items: center; align-content: start; gap: 16px; } .orbes .cm-orb { --cm-size: 124px; font-size: var(--titulo); }
+.orbes { display: flex; justify-content: center; gap: clamp(4px, 7vw, 112px); margin-top: 64px; } .orbes p { display: grid; justify-items: center; align-content: start; gap: 16px; } .orbes .cm-orb { --cm-size: 124px; font-size: var(--titulo); }
 
 .cena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); align-items: center; gap: 64px; padding: 48px var(--lado); } .cena.inv { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } .cena.inv .texto { order: 2; }
 .cena .titulo { font-size: clamp(22px, 2.05vw, 28px); padding-bottom: 20px; margin-bottom: 20px; background: linear-gradient(90deg, var(--cm-gold), transparent) 0 100% / 160px 1px no-repeat; } .texto p + p { margin-top: 12px; color: var(--cm-meta); }
@@ -55,27 +55,17 @@ summary { display: flex; align-items: center; min-height: var(--cm-tap); cursor:
 
 @media (max-width: 960px) { :root { --sec: 80px; } .cena, .cena.inv { grid-template-columns: minmax(0, 1fr); gap: 32px; } .cena.inv .texto { order: 0; } .texto { max-width: 40em; } .sons, .sistemas { grid-template-columns: 1fr 1fr; } .abrir { width: auto; } .rodape { grid-template-columns: 1fr; } }
 @media (max-width: 820px) { :root { --lado: 16px; --gut: 16px; --sec: 64px; } body { --cm-t1: 14px; --cm-t2: 17px; --cm-t3: 18px; } .topo { justify-content: center; } .topo > a:not(.marca) { padding: 0 10px; margin: 0; } .topo .marca { display: none; } .moldura { border-width: 5px; border-image-width: 24px; padding: 2px; } .tocar { inset: 2px; } .quadro { margin-top: 32px; } .intro { margin-bottom: 32px; } }
-@media (max-width: 520px) { .sistemas { grid-template-columns: 1fr; } .abrir { padding: 24px 16px; } .cm-btn.grande { padding: 0 48px; } .cm-btn.grande, .cm-btn.grande::before { border-image-width: 0 56px; } .um { font-size: 17px; } .orbes { margin-top: 48px; } .orbes p { width: 104px; font-size: 15px; line-height: 1.35; } .orbes .cm-orb { --cm-size: 88px; } .titulo, .faixa .titulo { letter-spacing: .1em; text-indent: 0; } .terceiros { grid-template-columns: 1fr; } .dpk { grid-row: auto; } }
+@media (max-width: 520px) { .sistemas { grid-template-columns: 1fr; } .abrir { padding: 24px 16px; } .cm-btn.grande { padding: 0 48px; } .cm-btn.grande, .cm-btn.grande::before { border-image-width: 0 56px; } .um { font-size: 17px; } .orbes { margin-top: 48px; } .orbes p { width: 112px; font-size: 15px; line-height: 1.35; } .orbes .cm-orb { --cm-size: 88px; } .titulo, .faixa .titulo { letter-spacing: .1em; text-indent: 0; } .terceiros { grid-template-columns: 1fr; } .dpk { grid-row: auto; } }
 @media (max-width: 370px) { .topo > a:not(.marca) { padding: 0 7px; letter-spacing: .08em; } .cm-btn.grande { letter-spacing: .12em; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* medal: a struck seal in the same forged metal as the ring of the orbs. From outside in: turned rim with a milled edge, a groove,
-   a hollow field of beaten iron with embers at its foot, and the sign standing on it. Light always comes from the top left */
-.medalha { --m: 112px; --aro: calc(var(--m) * .085); position: relative; isolation: isolate; display: grid; place-items: center; width: var(--m); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(closest-side, transparent calc(100% - var(--aro) * .42), rgb(6 5 4 / .55) calc(100% - var(--aro) * .34), transparent calc(100% - var(--aro) * .2)), repeating-conic-gradient(rgb(6 5 4 / .5) 0 1.2deg, transparent 1.2deg 3.6deg), conic-gradient(from 300deg, #eae2d2, var(--cm-gold) 12%, var(--cm-bronze) 26%, var(--cm-iron) 46%, #1a1513 60%, var(--cm-iron) 74%, var(--cm-bronze) 88%, #eae2d2);
-  box-shadow: 0 0 0 2px var(--cm-ink), 0 0 0 3px rgb(118 100 72 / .35), 0 14px 22px -4px #000, 0 3px 4px #000; }
-.medalha::before { content: ""; position: absolute; z-index: -1; inset: var(--aro); border-radius: 50%; background: radial-gradient(70% 46% at 50% 104%, rgb(151 48 41 / .6), rgb(67 16 15 / .34) 55%, transparent), var(--cm-noise), radial-gradient(circle at 50% 12%, #060504, #14100e 48%, #2a211c 100%);
-  box-shadow: 0 0 0 1px var(--cm-ink), 0 0 0 2px rgb(234 226 210 / .2), inset 0 calc(var(--m) * .07) calc(var(--m) * .12) #000, inset 0 -1px 1px rgb(234 226 210 / .28), inset 0 0 0 1px rgb(6 5 4 / .9); }
-.medalha::after { content: ""; position: absolute; z-index: -1; inset: var(--aro); border-radius: 50%; opacity: 0; background: radial-gradient(80% 70% at 50% 100%, rgb(185 115 106 / .6), rgb(151 48 41 / .55) 40%, transparent); transition: opacity var(--cm-d-hover) var(--cm-ease); }
-.medalha img { width: 50%; height: auto; filter: drop-shadow(0 -1px 0 rgb(243 236 223 / .5)) drop-shadow(0 1px 0 rgb(6 5 4 / .9)) drop-shadow(0 4px 4px rgb(6 5 4 / .95)); } .som .medalha img { width: 42%; } .texto .medalha { margin-bottom: 24px; }
+/* medal: rim, ground and sign are one carved piece under one light, made by medalhas.swift. Here only its weight on the page and its heat */
+.medalha { --m: 128px; position: relative; isolation: isolate; display: block; width: var(--m); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 1px var(--cm-ink), 0 16px 26px -6px #000, 0 4px 6px rgb(6 5 4 / .9); } .medalha img { width: 100%; height: 100%; }
+.medalha::after { content: ""; position: absolute; inset: 10%; border-radius: 50%; opacity: 0; mix-blend-mode: screen; background: radial-gradient(80% 70% at 50% 100%, rgb(151 48 41 / .75), rgb(122 29 31 / .5) 45%, transparent); transition: opacity var(--cm-d-hover) var(--cm-ease); }
+.texto .medalha { margin-bottom: 24px; } .som .medalha { --m: 96px; margin-bottom: 12px; }
 
-/* orb with living blood (orbe.js): clear dark glass, the liquid inside, the light of a window on top */
-.cm-orb.vivo { background: radial-gradient(circle at 50% 30%, rgb(234 226 210 / .03), rgb(42 10 12 / .34) 55%, rgb(6 5 4 / .72)); box-shadow: 0 0 0 5px var(--cm-ink), 0 10px 22px 2px rgb(0 0 0 / .6), 0 0 34px 2px rgb(122 29 31 / .4); }
-.cm-orb.vivo > canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; z-index: -1; }
-.cm-orb.vivo::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 50%; pointer-events: none; background:
-  radial-gradient(21% 11% at 33% 17%, rgb(234 226 210 / .85), rgb(234 226 210 / .25) 60%, transparent),
-  radial-gradient(48% 22% at 46% 6%, rgb(234 226 210 / .14), transparent),
-  radial-gradient(5% 4% at 72% 80%, rgb(234 226 210 / .55), transparent),
-  radial-gradient(circle at 50% 50%, transparent 62%, rgb(208 154 144 / .12) 68%, rgb(6 5 4 / .62) 71%);
-  box-shadow: inset 0 0 14px rgb(6 5 4 / .75), inset 3px -4px 6px -2px rgb(208 154 144 / .35); }
+/* orb (orbe.js draws the glass and the blood): set in the same struck bronze as the medals */
+.cm-orb.vivo { background: none; box-shadow: 0 0 0 calc(var(--cm-size) * .12) var(--cm-ink), 0 calc(var(--cm-size) * .16) calc(var(--cm-size) * .26) calc(var(--cm-size) * .04) #000; margin: calc(var(--cm-size) * .125); } .cm-orb.vivo > canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; z-index: -1; }
+.cm-orb.vivo::after { inset: -12.5%; -webkit-mask: none; mask: none; background: url(medalhas/aro.png) center / 100% 100% no-repeat; } .cm-orb.vivo::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 50%; pointer-events: none; box-shadow: inset 0 calc(var(--cm-size) * .05) calc(var(--cm-size) * .09) rgb(6 5 4 / .9); }
 
+@media (max-width: 560px) { .orbes { justify-content: space-between; gap: 8px; } .orbes p { width: calc((100% - 16px) / 3); } .orbes .cm-orb { --cm-size: clamp(64px, 20vw, 88px); margin-inline: auto; } .orbes .cm-orb.vivo { margin: calc(var(--cm-size) * .125) auto; } }
