@@ -29,7 +29,9 @@ h1, h2, h3, p, figure, ul { margin: 0; padding: 0; font-weight: 400; } img, vide
 
 /* the metal of the buttons is the worn iron of the logo: bone grey above, darkening below, and the flame's own red when lit */
 .cm-btn { border-image-source: url(metal/plate.svg); } .cm-btn::before { border-image-source: url(metal/plate-hot.svg); } .cm-btn.cm-pri { border-image-source: url(metal/cta.svg); } .cm-btn.cm-pri::before { border-image-source: url(metal/cta-hot.svg); }
-.cm-btn.cm-pri::after { background: radial-gradient(50% 100% at 50% 100%, rgb(178 66 56 / .5), rgb(151 48 41 / .16) 55%, transparent); }
+.cm-btn.cm-pri::before { filter: drop-shadow(0 0 4px rgb(255 122 69 / .55)) drop-shadow(0 2px 16px rgb(200 64 42 / .75)) drop-shadow(0 6px 38px rgb(151 48 41 / .7)); } .cm-btn:not(.cm-pri)::before { filter: drop-shadow(0 3px 12px rgb(178 66 56 / .5)); }
+.cm-btn.cm-pri::after { left: 30px; right: 30px; bottom: 6px; height: 82%; mix-blend-mode: screen; background: radial-gradient(52% 100% at 50% 100%, rgb(255 138 74 / .62), rgb(214 70 40 / .34) 46%, transparent 92%); } .cm-btn.cm-pri:active::after { background: radial-gradient(60% 110% at 50% 100%, rgb(255 176 110 / .8), rgb(224 83 47 / .45) 55%, transparent); }
+.cm-btn.cm-pri:is(:hover, :focus-visible) { color: #fff3e2; text-shadow: 0 1px 2px rgb(42 5 6 / .95), 0 0 10px rgb(60 8 8 / .7); } /* ember: hottest at the foot, the threads of heat run from one end piece to the other */
 
 /* sections */
 .faixa { position: relative; isolation: isolate; padding: var(--sec) var(--lado); text-align: center; }
